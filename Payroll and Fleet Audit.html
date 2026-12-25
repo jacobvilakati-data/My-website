@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacob Vilakati | Data Analytics, Payroll & Fleet Audit Systems (Eswatini)</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --blue: #1d4ed8;
+      --teal: #0d9488;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --ok: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy), #1e3a5f);
+      color: #fff;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.1rem; letter-spacing: 0.5px; margin-bottom: 0.4rem; }
+    header p.subtitle { font-size: 1.05rem; color: #cbd5e1; max-width: 720px; margin: 0 auto 1.2rem; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      padding: 0.35rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-outline { background: transparent; color: #fff; border: 1.5px solid #94a3b8; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 2rem 1.2rem; }
+    h2.section-title {
+      font-size: 1.35rem;
+      color: var(--navy);
+      border-left: 4px solid var(--teal);
+      padding-left: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .card h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--text); }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .result-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    .res-line { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 0.25rem 0; border-bottom: 1px dashed #e2e8f0; }
+    .res-line:last-child { border-bottom: none; font-weight: 700; font-size: 1rem; padding-top: 0.5rem; color: var(--navy); }
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .pill-ok { background: var(--ok); }
+    .pill-warn { background: var(--warn); }
+    .pill-danger { background: var(--danger); }
+    ul.clean { padding-left: 1.1rem; font-size: 0.9rem; color: var(--text); }
+    ul.clean li { margin-bottom: 0.45rem; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--navy);
+      color: #94a3b8;
+      font-size: 0.88rem;
+    }
+    footer a { color: #5eead4; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>JACOB VILAKATI</h1>
+  <p class="subtitle">Junior Data Analyst • Automated Payroll &amp; Fleet Fuel Audit Systems • Business Intelligence (Eswatini)</p>
+  <div class="badges">
+    <span class="badge">Python Automation</span>
+    <span class="badge">MySQL Database Auditing</span>
+    <span class="badge">Microsoft Power BI</span>
+    <span class="badge">Advanced Excel</span>
+    <span class="badge">2027 ERS PAYE &amp; ENPF</span>
+  </div>
+  <div class="cta-row">
+    <a href="#calculators" class="btn btn-primary">Try Live Payroll &amp; Fuel Calculators</a>
+    <a href="https://wa.me" target="_blank" class="btn btn-outline">WhatsApp: +268 7805 7765</a>
+    <a href="mailto:jacobvilakati1@gmail.com" class="btn btn-outline">Email Me</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <h2 class="section-title">Featured System: Multi-Branch Operations, Payroll &amp; Fleet Audit Pipeline (V10.5)</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>1. Automated Shift &amp; Statutory Payroll</h3>
+      <p>Eliminates manual spreadsheet errors across multi-branch operations (Mbabane, Matsapha, Manzini, Nhlangano).</p>
+      <ul class="clean">
+        <li>Auto-calculates 12-hr shifts, 1.5x overtime &amp; 2.0x Eswatini public holidays.</li>
+        <li>2027 ERS PAYE &amp; ENPF (5% capped at E4,600) compliance.</li>
+        <li>Generates clean Bank EFT CSV batches with SHA-256 tamper checks.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>2. Distance + Engine-Time Fuel Audit</h3>
+      <p>Catches fuel theft and odometer tampering while protecting honest drivers on hilly or long-distance routes.</p>
+      <ul class="clean">
+        <li>Calculates expected fuel from Odometer km, terrain factor &amp; engine idling hours.</li>
+        <li>Flags <strong>LEAK (&ge;15L)</strong>, <strong>OVERUSE (&ge;6L)</strong> &amp; impossible speeds.</li>
+        <li>Places disputed records on automatic <strong>HOLD</strong> + sends WhatsApp alerts.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>3. Governance &amp; Live Power BI</h3>
+      <p>Built for strict segregation of duties and zero staff redundancy.</p>
+      <ul class="clean">
+        <li>Write-once employee hourly rates &amp; recurring loan/garnishee balances.</li>
+        <li>35-day record audit locks &amp; timestamped <code>revision_count</code> trails.</li>
+        <li>Real-time Power BI dashboards for Operations, HR &amp; Finance.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="calculators">Interactive Live Demo Calculators (Eswatini 2027 Rules)</h2>
+  <div class="grid-2">
+
+    <!-- CALCULATOR 1: 2027 ESWATINI PAYROLL -->
+    <div class="card">
+      <h3>Eswatini 2027 Shift &amp; Net Pay Calculator</h3>
+      <p>Test how my pipeline computes 12-hour shifts, overtime, ENPF (E4,600 ceiling), and ERS PAYE (E8,200 primary rebate).</p>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>Hourly Base Rate (SZL)</label>
+          <input type="number" id="p_rate" value="25.00" step="0.5" oninput="calcPayroll()" />
+        </div>
+        <div class="form-group">
+          <label>12-Hr Shifts Worked</label>
+          <input type="number" id="p_shifts" value="22" min="0" max="31" oninput="calcPayroll()" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>Public Holiday Shifts (2.0x)</label>
+          <input type="number" id="p_hol" value="1" min="0" max="10" oninput="calcPayroll()" />
+        </div>
+        <div class="form-group">
+          <label>Extra Overtime Hours (1.5x)</label>
+          <input type="number" id="p_ot" value="6" min="0" max="150" oninput="calcPayroll()" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Other Deductions (Uniform Loan / Savings / Fuel Hold in SZL)</label>
+        <input type="number" id="p_other" value="250" min="0" step="10" oninput="calcPayroll()" />
+      </div>
+
+      <div class="result-box">
+        <div class="res-line"><span>Gross Monthly Pay:</span><span id="res_gross">E0.00</span></div>
+        <div class="res-line"><span>ENPF Employee (5% capped @ E4,600):</span><span id="res_enpf">E0.00</span></div>
+        <div class="res-line"><span>ERS PAYE Income Tax (2027 Rebate):</span><span id="res_paye">E0.00</span></div>
+        <div class="res-line"><span>Other / Loan Deductions:</span><span id="res_other">E0.00</span></div>
+        <div class="res-line"><span>Estimated Net Take-Home:</span><span id="res_net">E0.00</span></div>
+      </div>
+    </div>
+
+    <!-- CALCULATOR 2: DISTANCE + ENGINE-TIME FUEL AUDIT -->
+    <div class="card">
+      <h3>Distance + Engine-Time Fuel Leak Auditor</h3>
+      <p>Test how my V10.5 audit engine evaluates vehicle fuel consumption across Eswatini routes.</p>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>Branch / Route Terrain</label>
+          <select id="f_branch" onchange="calcFuel()">
+            <option value="1.00">Matsapha (Flat Industrial - 1.00x)</option>
+            <option value="1.05">Manzini (Urban/Peri-Urban - 1.05x)</option>
+            <option value="1.10">Mbabane Head Office (Hilly - 1.10x)</option>
+            <option value="1.15" selected>Nhlangano (Long Rural/Hilly - 1.15x)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Fuel Type &amp; Price</label>
+          <select id="f_type" onchange="calcFuel()">
+            <option value="DIESEL" selected>Diesel (8.5 km/L @ E21.80/L)</option>
+            <option value="PETROL">Petrol (10.0 km/L @ E22.50/L)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
