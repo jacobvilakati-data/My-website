@@ -1,310 +1,145 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jacob Vilakati | Junior Data Analyst & Automated Payroll Systems</title>
-  <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-alt: #1a253c;
-      --border: #26344d;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-dark: #059669;
-      --gold: #f59e0b;
-      --danger: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 3rem;
-    }
-    header {
-      text-align: center;
-      padding: 3rem 1.25rem 2.25rem;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 70%);
-      border-bottom: 1px solid var(--border);
-    }
-    h1 {
-      font-size: 2rem;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.5rem;
-    }
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 540px;
-      margin: 0 auto 1.25rem;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-      max-width: 560px;
-      margin: 0 auto 1.5rem;
-    }
-    .badge {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-    }
-    .cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      max-width: 340px;
-      margin: 0 auto;
-    }
-    .btn {
-      display: block;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      text-align: center;
-      transition: opacity 0.15s ease;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #052e16;
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn:hover { opacity: 0.9; }
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 0;
-    }
-    .section-heading {
-      font-size: 1.35rem;
-      border-left: 4px solid var(--gold);
-      padding-left: 0.85rem;
-      margin: 2.25rem 0 1.25rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.35rem;
-      margin-bottom: 1.15rem;
-    }
-    .card h3 {
-      color: var(--gold);
-      font-size: 1.08rem;
-      margin-bottom: 0.5rem;
-    }
-    .card p.desc {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin-bottom: 0.85rem;
-    }
-    ul {
-      padding-left: 1.2rem;
-      color: #e2e8f0;
-      font-size: 0.92rem;
-    }
-    li { margin-bottom: 0.45rem; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-      margin-bottom: 1rem;
-    }
-    .full-width { grid-column: 1 / -1; }
-    label {
-      display: block;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 0.35rem;
-    }
-    input, select {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.65rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .results-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      margin-top: 0.75rem;
-    }
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
-      padding: 0.4rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .result-row:last-child {
-      border-bottom: none;
-      padding-top: 0.65rem;
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--accent);
-    }
-    .status-pill {
-      display: inline-block;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .status-ok { background: rgba(16, 185, 129, 0.2); color: #34d399; }
-    .status-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-    .status-leak { background: rgba(239, 68, 68, 0.2); color: #f87171; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-    }
-    @media (max-width: 520px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>JACOB VILAKATI</h1>
-    <p class="subtitle">Junior Data Analyst &bull; Automated Payroll &amp; Fleet Fuel Audit Systems &bull; Business Intelligence (Eswatini)</p>
-    <div class="badges">
-      <span class="badge">Python Automation</span>
-      <span class="badge">MySQL Database Auditing</span>
-      <span class="badge">Microsoft Power BI</span>
-      <span class="badge">Advanced Excel</span>
-      <span class="badge">ERS PAYE &amp; ENPF</span>
-    </div>
-    <div class="cta-stack">
-      <a href="#calculators" class="btn btn-primary">Try Live Payroll &amp; Fuel Calculators</a>
-      <a href="https://wa.me" class="btn btn-secondary">WhatsApp: +268 7805 7765</a>
-      <a href="mailto:jacobvilakati1@gmail.com" class="btn btn-secondary">Email Me</a>
-    </div>
-  </header>
-
-  <main>
-    <h2 class="section-heading">Featured System: Multi-Branch Operations, Payroll &amp; Fleet Audit Pipeline (V10.5)</h2>
-
-    <div class="card">
-      <h3>1. Automated Shift &amp; Statutory Payroll</h3>
-      <p class="desc">Eliminates manual spreadsheet errors across multi-branch operations (Mbabane, Matsapha, Manzini, Nhlangano).</p>
-      <ul>
-        <li>Auto-calculates 12-hr shifts, 1.5x overtime &amp; 2.0x Eswatini public holidays.</li>
-        <li>ERS PAYE &amp; ENPF (5% capped at E4,600 ceiling) statutory compliance.</li>
-        <li>Generates clean Bank EFT CSV batches with SHA-256 tamper checks.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>2. Distance + Engine-Time Fuel Audit</h3>
-      <p class="desc">Catches fuel theft and odometer tampering while protecting honest drivers on hilly or long-distance routes.</p>
-      <ul>
-        <li>Calculates expected fuel from Odometer km, terrain factor &amp; engine idling hours.</li>
-        <li>Flags <strong>LEAK (&ge;15L)</strong>, <strong>OVERUSE (&ge;6L)</strong> &amp; impossible speeds.</li>
-        <li>Places disputed records on automatic <strong>HOLD</strong> + sends instant WhatsApp alerts.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>3. Governance &amp; Live Power BI</h3>
-      <p class="desc">Built for strict segregation of duties and zero staff redundancy.</p>
-      <ul>
-        <li>Write-once employee hourly rates &amp; recurring loan/garnishee balances.</li>
-        <li>35-day record audit locks &amp; timestamped <code>revision_count</code> trails.</li>
-        <li>Real-time Power BI dashboards for Operations, HR &amp; Finance.</li>
-      </ul>
-    </div>
-
-    <h2 id="calculators" class="section-heading">Interactive Live Demo Calculators (Eswatini Rules)</h2>
-
-    <!-- PAYROLL CALCULATOR -->
-    <div class="card">
-      <h3>Eswatini Shift &amp; Net Pay Calculator</h3>
-      <p class="desc">Test how my pipeline computes 12-hour shifts, overtime, ENPF (5% capped at E4,600 ceiling), and ERS PAYE.</p>
-
-      <div class="form-grid">
-        <div>
-          <label for="hourlyRate">Hourly Base Rate (SZL)</label>
-          <input type="number" id="hourlyRate" value="25.00" step="0.50" min="0" />
+          <select id="branchTerrain">
+            <option value="1.15">Mbabane (Steep Hills - 1.15x)</option>
+            <option value="1.00">Matsapha (Industrial Flat - 1.00x)</option>
+            <option value="1.05">Manzini (Urban Traffic - 1.05x)</option>
+            <option value="1.10" selected>Nhlangano (Long Haul - 1.10x)</option>
+          </select>
         </div>
         <div>
-          <label for="regularShifts">12-Hr Shifts Worked</label>
-          <input type="number" id="regularShifts" value="22" step="1" min="0" />
+          <label for="fuelSpec">Fuel Type &amp; Baseline</label>
+          <select id="fuelSpec">
+            <option value="8.5|21.80">Diesel (8.5 km/L @ E21.80)</option>
+            <option value="11.0|21.40">Petrol ULP 95 (11.0 km/L @ E21.40)</option>
+          </select>
         </div>
         <div>
-          <label for="holidayShifts">Public Holiday Shifts (2.0x)</label>
-          <input type="number" id="holidayShifts" value="1" step="1" min="0" />
+          <label for="kmDriven">Distance Driven (km)</label>
+          <input type="number" id="kmDriven" value="420" step="5" min="0" />
         </div>
         <div>
-          <label for="overtimeHours">Extra Overtime Hours (1.5x)</label>
-          <input type="number" id="overtimeHours" value="6" step="0.5" min="0" />
+          <label for="idleHours">Engine Idling Hours (1.8 L/hr)</label>
+          <input type="number" id="idleHours" value="2.5" step="0.5" min="0" />
         </div>
         <div class="full-width">
-          <label for="otherDeductions">Other Deductions (Uniform Loan / Savings / Fuel Hold in SZL)</label>
-          <input type="number" id="otherDeductions" value="250" step="10" min="0" />
+          <label for="actualFuel">Actual Fuel Drawn / Issued (Liters)</label>
+          <input type="number" id="actualFuel" value="76" step="1" min="0" />
         </div>
       </div>
 
       <div class="results-box">
         <div class="result-row">
-          <span>Gross Monthly Pay:</span>
-          <span id="outGross">E0.00</span>
+          <span>Expected Fuel (Distance + Idle):</span>
+          <span id="outExpectedFuel">0.0 L</span>
         </div>
         <div class="result-row">
-          <span>ENPF Employee (5% capped @ E4,600):</span>
-          <span id="outEnpf">E0.00</span>
+          <span>Variance (Actual minus Expected):</span>
+          <span id="outVariance">0.0 L</span>
         </div>
         <div class="result-row">
-          <span>ERS PAYE Income Tax (Annualized Bracket):</span>
-          <span id="outPaye">E0.00</span>
+          <span>Estimated Financial Loss (SZL):</span>
+          <span id="outLossCost">E0.00</span>
         </div>
         <div class="result-row">
-          <span>Other / Loan Deductions:</span>
-          <span id="outOther">E0.00</span>
-        </div>
-        <div class="result-row">
-          <span>Estimated Net Take-Home:</span>
-          <span id="outNet">E0.00</span>
+          <span>Audit Flag &amp; Payroll Hold Status:</span>
+          <span id="outAuditStatus" class="status-pill status-ok">NORMAL</span>
         </div>
       </div>
     </div>
 
-    <!-- FUEL AUDIT CALCULATOR -->
-    <div class="card">
-      <h3>Distance + Engine-Time Fuel Leak Auditor</h3>
-      <p class="desc">Test how my V10.5 audit engine evaluates vehicle fuel consumption across Eswatini routes.</p>
+    <footer>
+      &copy; 2026 Jacob Vilakati &bull; Mbabane, Eswatini &bull; Data Analytics &amp; Automated Systems
+    </footer>
+  </main>
 
-      <div class="form-grid">
-        <div>
-          <label for="branchTerrain">Branch / Route Terrain</label>
-          <select id="branchTerrain">
+  <script>
+    function fmtSZL(num) {
+      return "E" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function calculatePayroll() {
+      const rate = parseFloat(document.getElementById("hourlyRate").value) || 0;
+      const regShifts = parseFloat(document.getElementById("regularShifts").value) || 0;
+      const holShifts = parseFloat(document.getElementById("holidayShifts").value) || 0;
+      const otHours = parseFloat(document.getElementById("overtimeHours").value) || 0;
+      const otherDed = parseFloat(document.getElementById("otherDeductions").value) || 0;
+
+      const regPay = regShifts * 12 * rate;
+      const holPay = holShifts * 12 * rate * 2.0;
+      const otPay = otHours * rate * 1.5;
+      const gross = regPay + holPay + otPay;
+
+      const enpfBase = Math.min(gross, 4600);
+      const enpf = enpfBase * 0.05;
+
+      const annualTaxable = Math.max(0, (gross - enpf) * 12);
+      let annualTax = 0;
+
+      if (annualTaxable <= 100000) {
+        annualTax = annualTaxable * 0.20;
+      } else if (annualTaxable <= 150000) {
+        annualTax = 20000 + (annualTaxable - 100000) * 0.25;
+      } else if (annualTaxable <= 200000) {
+        annualTax = 32500 + (annualTaxable - 150000) * 0.30;
+      } else {
+        annualTax = 47500 + (annualTaxable - 200000) * 0.33;
+      }
+
+      const netAnnualTax = Math.max(0, annualTax - 8200);
+      const monthlyPaye = netAnnualTax / 12;
+      const netPay = Math.max(0, gross - enpf - monthlyPaye - otherDed);
+
+      document.getElementById("outGross").textContent = fmtSZL(gross);
+      document.getElementById("outEnpf").textContent = fmtSZL(enpf);
+      document.getElementById("outPaye").textContent = fmtSZL(monthlyPaye);
+      document.getElementById("outOther").textContent = fmtSZL(otherDed);
+      document.getElementById("outNet").textContent = fmtSZL(netPay);
+    }
+
+    function calculateFuelAudit() {
+      const terrainFactor = parseFloat(document.getElementById("branchTerrain").value) || 1.0;
+      const specParts = document.getElementById("fuelSpec").value.split("|");
+      const kmPerLiter = parseFloat(specParts[0]) || 8.5;
+      const pricePerLiter = parseFloat(specParts[1]) || 21.80;
+
+      const km = parseFloat(document.getElementById("kmDriven").value) || 0;
+      const idleHrs = parseFloat(document.getElementById("idleHours").value) || 0;
+      const actualLiters = parseFloat(document.getElementById("actualFuel").value) || 0;
+
+      const expectedFuel = ((km / kmPerLiter) * terrainFactor) + (idleHrs * 1.8);
+      const variance = actualLiters - expectedFuel;
+      const lossCost = Math.max(0, variance) * pricePerLiter;
+
+      document.getElementById("outExpectedFuel").textContent = expectedFuel.toFixed(1) + " L";
+      document.getElementById("outVariance").textContent = (variance >= 0 ? "+" : "") + variance.toFixed(1) + " L";
+      document.getElementById("outLossCost").textContent = fmtSZL(lossCost);
+
+      const statusEl = document.getElementById("outAuditStatus");
+      if (variance >= 15) {
+        statusEl.textContent = lossCost > 500 ? "LEAK (>=15L) — ACCOUNT ON HOLD" : "LEAK (>=15L) — WHATSAPP ALERT";
+        statusEl.className = "status-pill status-leak";
+      } else if (variance >= 6) {
+        statusEl.textContent = "OVERUSE (>=6L) — SUPERVISOR REVIEW";
+        statusEl.className = "status-pill status-warn";
+      } else if (variance <= -3) {
+        statusEl.textContent = "SAVING — VERIFIED";
+        statusEl.className = "status-pill status-ok";
+      } else {
+        statusEl.textContent = "NORMAL — WITHIN TOLERANCE";
+        statusEl.className = "status-pill status-ok";
+      }
+    }
+
+    ["hourlyRate", "regularShifts", "holidayShifts", "overtimeHours", "otherDeductions"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", calculatePayroll);
+    });
+
+    ["branchTerrain", "fuelSpec", "kmDriven", "idleHours", "actualFuel"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", calculateFuelAudit);
+      document.getElementById(id).addEventListener("change", calculateFuelAudit);
+    });
+
+    calculatePayroll();
+    calculateFuelAudit();
+  </script>
+</body>
+</html>
