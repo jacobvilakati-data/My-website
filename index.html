@@ -167,7 +167,7 @@ function runFuel(){
   else if(v<=-3){st.textContent="SAVING — VERIFIED";st.className="pill ok";}
   else{st.textContent="NORMAL — OK";st.className="pill ok";}
 }
-["rate","shifts","hol","ot","ded"].forEach(i=>$(i).addEventListener("input",runPay));
+["rate","shifts","hol","ot","ded"].forEach(i=>{$(i).addEventListener("input",runPay);$(i).addEventListener("change",runPay);});
 ["terr","fuel","km","idle","act"].forEach(i=>{$(i).addEventListener("input",runFuel);$(i).addEventListener("change",runFuel);});
 runPay();runFuel();
 </script>
