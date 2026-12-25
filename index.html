@@ -1,145 +1,175 @@
-          <select id="branchTerrain">
-            <option value="1.15">Mbabane (Steep Hills - 1.15x)</option>
-            <option value="1.00">Matsapha (Industrial Flat - 1.00x)</option>
-            <option value="1.05">Manzini (Urban Traffic - 1.05x)</option>
-            <option value="1.10" selected>Nhlangano (Long Haul - 1.10x)</option>
-          </select>
-        </div>
-        <div>
-          <label for="fuelSpec">Fuel Type &amp; Baseline</label>
-          <select id="fuelSpec">
-            <option value="8.5|21.80">Diesel (8.5 km/L @ E21.80)</option>
-            <option value="11.0|21.40">Petrol ULP 95 (11.0 km/L @ E21.40)</option>
-          </select>
-        </div>
-        <div>
-          <label for="kmDriven">Distance Driven (km)</label>
-          <input type="number" id="kmDriven" value="420" step="5" min="0" />
-        </div>
-        <div>
-          <label for="idleHours">Engine Idling Hours (1.8 L/hr)</label>
-          <input type="number" id="idleHours" value="2.5" step="0.5" min="0" />
-        </div>
-        <div class="full-width">
-          <label for="actualFuel">Actual Fuel Drawn / Issued (Liters)</label>
-          <input type="number" id="actualFuel" value="76" step="1" min="0" />
-        </div>
-      </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacob Vilakati | Data Analyst &amp; Payroll Systems</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0b1120;color:#f1f5f9;line-height:1.5;padding-bottom:3rem}
+header{text-align:center;padding:2.5rem 1rem 2rem;background:linear-gradient(180deg,#172554,#0b1120);border-bottom:1px solid #26344d}
+h1{font-size:1.9rem;letter-spacing:.04em;margin-bottom:.4rem}
+.sub{color:#94a3b8;font-size:.95rem;max-width:520px;margin:0 auto 1rem}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-bottom:1.25rem}
+.tag{background:#131c31;border:1px solid #26344d;color:#cbd5e1;font-size:.8rem;font-weight:600;padding:.3rem .7rem;border-radius:99px}
+.btns{display:flex;flex-direction:column;gap:.6rem;max-width:320px;margin:0 auto}
+.btn{display:block;text-decoration:none;font-weight:600;font-size:.92rem;padding:.7rem;border-radius:8px;text-align:center}
+.btn-p{background:#10b981;color:#052e16}
+.btn-s{background:#131c31;color:#f1f5f9;border:1px solid #26344d}
+main{max-width:740px;margin:0 auto;padding:1.5rem 1rem 0}
+h2{font-size:1.25rem;border-left:4px solid #f59e0b;padding-left:.75rem;margin:2rem 0 1rem}
+.card{background:#131c31;border:1px solid #26344d;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+h3{color:#f59e0b;font-size:1.05rem;margin-bottom:.4rem}
+.desc{color:#94a3b8;font-size:.9rem;margin-bottom:.75rem}
+ul{padding-left:1.2rem;font-size:.9rem;color:#e2e8f0}
+li{margin-bottom:.4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem}
+.full{grid-column:1/-1}
+label{display:block;font-size:.8rem;font-weight:600;color:#cbd5e1;margin-bottom:.3rem}
+input,select{width:100%;background:#0b1120;border:1px solid #26344d;color:#f1f5f9;padding:.6rem;border-radius:8px;font-size:.95rem}
+.res{background:#1a253c;border:1px solid #26344d;border-radius:10px;padding:.9rem}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.row:last-child{border:none;padding-top:.6rem;font-weight:700;font-size:1rem;color:#10b981}
+.pill{padding:.2rem .6rem;border-radius:99px;font-size:.78rem;font-weight:700}
+.ok{background:rgba(16,185,129,.2);color:#34d399}
+.warn{background:rgba(245,158,11,.2);color:#fbbf24}
+.leak{background:rgba(239,68,68,.2);color:#f87171}
+footer{text-align:center;color:#94a3b8;font-size:.82rem;margin-top:2rem}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>JACOB VILAKATI</h1>
+  <p class="sub">Junior Data Analyst &bull; Automated Payroll &amp; Fleet Fuel Audit Systems &bull; Business Intelligence (Eswatini)</p>
+  <div class="tags">
+    <span class="tag">Python Automation</span>
+    <span class="tag">MySQL Auditing</span>
+    <span class="tag">Power BI</span>
+    <span class="tag">Advanced Excel</span>
+    <span class="tag">ERS PAYE &amp; ENPF</span>
+  </div>
+  <div class="btns">
+    <a href="#calc" class="btn btn-p">Try Live Payroll &amp; Fuel Calculators</a>
+    <a href="https://wa.me" class="btn btn-s">WhatsApp: +268 7805 7765</a>
+    <a href="mailto:jacobvilakati1@gmail.com" class="btn btn-s">Email Me</a>
+  </div>
+</header>
+<main>
+  <h2>Featured System: Multi-Branch Operations, Payroll &amp; Fleet Audit (V10.5)</h2>
+  <div class="card">
+    <h3>1. Automated Shift &amp; Statutory Payroll</h3>
+    <p class="desc">Eliminates manual spreadsheet errors across Mbabane, Matsapha, Manzini &amp; Nhlangano.</p>
+    <ul>
+      <li>Auto-calculates 12-hr shifts, 1.5x overtime &amp; 2.0x Eswatini public holidays.</li>
+      <li>ERS PAYE &amp; ENPF (5% capped at E4,600 ceiling) statutory compliance.</li>
+      <li>Generates clean Bank EFT CSV batches with SHA-256 tamper checks.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>2. Distance + Engine-Time Fuel Audit</h3>
+    <p class="desc">Catches fuel theft and odometer tampering while protecting honest drivers.</p>
+    <ul>
+      <li>Calculates expected fuel from Odometer km, terrain factor &amp; engine idling hours.</li>
+      <li>Flags <strong>LEAK (&ge;15L)</strong>, <strong>OVERUSE (&ge;6L)</strong> &amp; impossible speeds.</li>
+      <li>Places disputed records on automatic <strong>HOLD</strong> + sends WhatsApp alerts.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>3. Governance &amp; Live Power BI</h3>
+    <p class="desc">Built for strict segregation of duties and audit accountability.</p>
+    <ul>
+      <li>Write-once employee hourly rates &amp; recurring loan/garnishee balances.</li>
+      <li>35-day record audit locks &amp; timestamped <code>revision_count</code> trails.</li>
+      <li>Real-time Power BI dashboards for Operations, HR &amp; Finance.</li>
+    </ul>
+  </div>
 
-      <div class="results-box">
-        <div class="result-row">
-          <span>Expected Fuel (Distance + Idle):</span>
-          <span id="outExpectedFuel">0.0 L</span>
-        </div>
-        <div class="result-row">
-          <span>Variance (Actual minus Expected):</span>
-          <span id="outVariance">0.0 L</span>
-        </div>
-        <div class="result-row">
-          <span>Estimated Financial Loss (SZL):</span>
-          <span id="outLossCost">E0.00</span>
-        </div>
-        <div class="result-row">
-          <span>Audit Flag &amp; Payroll Hold Status:</span>
-          <span id="outAuditStatus" class="status-pill status-ok">NORMAL</span>
-        </div>
-      </div>
+  <h2 id="calc">Interactive Live Demo Calculators (Eswatini Rules)</h2>
+  <div class="card">
+    <h3>Eswatini Shift &amp; Net Pay Calculator</h3>
+    <p class="desc">Test 12-hour shifts, overtime, ENPF (5% capped @ E4,600), and ERS PAYE.</p>
+    <div class="grid">
+      <div><label>Hourly Base Rate (SZL)</label><input type="number" id="rate" value="25.00" step="0.5"></div>
+      <div><label>12-Hr Shifts Worked</label><input type="number" id="shifts" value="22"></div>
+      <div><label>Public Holiday Shifts (2.0x)</label><input type="number" id="hol" value="1"></div>
+      <div><label>Extra Overtime Hours (1.5x)</label><input type="number" id="ot" value="6" step="0.5"></div>
+      <div class="full"><label>Other Deductions (Uniform Loan / Fuel Hold in SZL)</label><input type="number" id="ded" value="250"></div>
     </div>
+    <div class="res">
+      <div class="row"><span>Gross Monthly Pay:</span><span id="oGross">E0.00</span></div>
+      <div class="row"><span>ENPF Employee (5% cap E4,600):</span><span id="oEnpf">E0.00</span></div>
+      <div class="row"><span>ERS PAYE Income Tax:</span><span id="oPaye">E0.00</span></div>
+      <div class="row"><span>Other / Loan Deductions:</span><span id="oDed">E0.00</span></div>
+      <div class="row"><span>Estimated Net Take-Home:</span><span id="oNet">E0.00</span></div>
+    </div>
+  </div>
 
-    <footer>
-      &copy; 2026 Jacob Vilakati &bull; Mbabane, Eswatini &bull; Data Analytics &amp; Automated Systems
-    </footer>
-  </main>
-
-  <script>
-    function fmtSZL(num) {
-      return "E" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function calculatePayroll() {
-      const rate = parseFloat(document.getElementById("hourlyRate").value) || 0;
-      const regShifts = parseFloat(document.getElementById("regularShifts").value) || 0;
-      const holShifts = parseFloat(document.getElementById("holidayShifts").value) || 0;
-      const otHours = parseFloat(document.getElementById("overtimeHours").value) || 0;
-      const otherDed = parseFloat(document.getElementById("otherDeductions").value) || 0;
-
-      const regPay = regShifts * 12 * rate;
-      const holPay = holShifts * 12 * rate * 2.0;
-      const otPay = otHours * rate * 1.5;
-      const gross = regPay + holPay + otPay;
-
-      const enpfBase = Math.min(gross, 4600);
-      const enpf = enpfBase * 0.05;
-
-      const annualTaxable = Math.max(0, (gross - enpf) * 12);
-      let annualTax = 0;
-
-      if (annualTaxable <= 100000) {
-        annualTax = annualTaxable * 0.20;
-      } else if (annualTaxable <= 150000) {
-        annualTax = 20000 + (annualTaxable - 100000) * 0.25;
-      } else if (annualTaxable <= 200000) {
-        annualTax = 32500 + (annualTaxable - 150000) * 0.30;
-      } else {
-        annualTax = 47500 + (annualTaxable - 200000) * 0.33;
-      }
-
-      const netAnnualTax = Math.max(0, annualTax - 8200);
-      const monthlyPaye = netAnnualTax / 12;
-      const netPay = Math.max(0, gross - enpf - monthlyPaye - otherDed);
-
-      document.getElementById("outGross").textContent = fmtSZL(gross);
-      document.getElementById("outEnpf").textContent = fmtSZL(enpf);
-      document.getElementById("outPaye").textContent = fmtSZL(monthlyPaye);
-      document.getElementById("outOther").textContent = fmtSZL(otherDed);
-      document.getElementById("outNet").textContent = fmtSZL(netPay);
-    }
-
-    function calculateFuelAudit() {
-      const terrainFactor = parseFloat(document.getElementById("branchTerrain").value) || 1.0;
-      const specParts = document.getElementById("fuelSpec").value.split("|");
-      const kmPerLiter = parseFloat(specParts[0]) || 8.5;
-      const pricePerLiter = parseFloat(specParts[1]) || 21.80;
-
-      const km = parseFloat(document.getElementById("kmDriven").value) || 0;
-      const idleHrs = parseFloat(document.getElementById("idleHours").value) || 0;
-      const actualLiters = parseFloat(document.getElementById("actualFuel").value) || 0;
-
-      const expectedFuel = ((km / kmPerLiter) * terrainFactor) + (idleHrs * 1.8);
-      const variance = actualLiters - expectedFuel;
-      const lossCost = Math.max(0, variance) * pricePerLiter;
-
-      document.getElementById("outExpectedFuel").textContent = expectedFuel.toFixed(1) + " L";
-      document.getElementById("outVariance").textContent = (variance >= 0 ? "+" : "") + variance.toFixed(1) + " L";
-      document.getElementById("outLossCost").textContent = fmtSZL(lossCost);
-
-      const statusEl = document.getElementById("outAuditStatus");
-      if (variance >= 15) {
-        statusEl.textContent = lossCost > 500 ? "LEAK (>=15L) — ACCOUNT ON HOLD" : "LEAK (>=15L) — WHATSAPP ALERT";
-        statusEl.className = "status-pill status-leak";
-      } else if (variance >= 6) {
-        statusEl.textContent = "OVERUSE (>=6L) — SUPERVISOR REVIEW";
-        statusEl.className = "status-pill status-warn";
-      } else if (variance <= -3) {
-        statusEl.textContent = "SAVING — VERIFIED";
-        statusEl.className = "status-pill status-ok";
-      } else {
-        statusEl.textContent = "NORMAL — WITHIN TOLERANCE";
-        statusEl.className = "status-pill status-ok";
-      }
-    }
-
-    ["hourlyRate", "regularShifts", "holidayShifts", "overtimeHours", "otherDeductions"].forEach(function (id) {
-      document.getElementById(id).addEventListener("input", calculatePayroll);
-    });
-
-    ["branchTerrain", "fuelSpec", "kmDriven", "idleHours", "actualFuel"].forEach(function (id) {
-      document.getElementById(id).addEventListener("input", calculateFuelAudit);
-      document.getElementById(id).addEventListener("change", calculateFuelAudit);
-    });
-
-    calculatePayroll();
-    calculateFuelAudit();
-  </script>
+  <div class="card">
+    <h3>Distance + Engine-Time Fuel Leak Auditor</h3>
+    <p class="desc">Test how V10.5 evaluates vehicle fuel consumption across Eswatini routes.</p>
+    <div class="grid">
+      <div>
+        <label>Branch / Route Terrain</label>
+        <select id="terr">
+          <option value="1.15">Mbabane (Steep Hills - 1.15x)</option>
+          <option value="1.00">Matsapha (Flat - 1.00x)</option>
+          <option value="1.05">Manzini (Urban - 1.05x)</option>
+          <option value="1.10" selected>Nhlangano (Long Haul - 1.10x)</option>
+        </select>
+      </div>
+      <div>
+        <label>Fuel Type &amp; Baseline</label>
+        <select id="fuel">
+          <option value="8.5,21.80">Diesel (8.5 km/L @ E21.80)</option>
+          <option value="11.0,21.40">Petrol 95 (11.0 km/L @ E21.40)</option>
+        </select>
+      </div>
+      <div><label>Distance Driven (km)</label><input type="number" id="km" value="420"></div>
+      <div><label>Engine Idling Hours (1.8 L/hr)</label><input type="number" id="idle" value="2.5" step="0.5"></div>
+      <div class="full"><label>Actual Fuel Drawn (Liters)</label><input type="number" id="act" value="76"></div>
+    </div>
+    <div class="res">
+      <div class="row"><span>Expected Fuel (Dist + Idle):</span><span id="oExp">0.0 L</span></div>
+      <div class="row"><span>Variance (Actual - Expected):</span><span id="oVar">0.0 L</span></div>
+      <div class="row"><span>Estimated Loss (SZL):</span><span id="oLoss">E0.00</span></div>
+      <div class="row"><span>Audit Flag &amp; Hold Status:</span><span id="oStat" class="pill ok">NORMAL</span></div>
+    </div>
+  </div>
+  <footer>&copy; 2026 Jacob Vilakati &bull; Mbabane, Eswatini</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>"E"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function runPay(){
+  const r=+$("rate").value||0,s=+$("shifts").value||0,h=+$("hol").value||0,o=+$("ot").value||0,d=+$("ded").value||0;
+  const g=(s*12*r)+(h*12*r*2)+(o*r*1.5);
+  const enpf=Math.min(g,4600)*0.05;
+  const ann=Math.max(0,(g-enpf)*12);
+  let tax=ann<=100000?ann*0.20:ann<=150000?20000+(ann-100000)*0.25:ann<=200000?32500+(ann-150000)*0.30:47500+(ann-200000)*0.33;
+  const paye=Math.max(0,tax-8200)/12;
+  $("oGross").textContent=fmt(g);
+  $("oEnpf").textContent=fmt(enpf);
+  $("oPaye").textContent=fmt(paye);
+  $("oDed").textContent=fmt(d);
+  $("oNet").textContent=fmt(Math.max(0,g-enpf-paye-d));
+}
+function runFuel(){
+  const t=+$("terr").value||1,[kpl,pr]=$("fuel").value.split(",").map(Number);
+  const km=+$("km").value||0,id=+$("idle").value||0,ac=+$("act").value||0;
+  const exp=((km/kpl)*t)+(id*1.8),v=ac-exp,loss=Math.max(0,v)*pr;
+  $("oExp").textContent=exp.toFixed(1)+" L";
+  $("oVar").textContent=(v>=0?"+":"")+v.toFixed(1)+" L";
+  $("oLoss").textContent=fmt(loss);
+  const st=$("oStat");
+  if(v>=15){st.textContent=loss>500?"LEAK (>=15L) — ON HOLD":"LEAK (>=15L) — ALERT";st.className="pill leak";}
+  else if(v>=6){st.textContent="OVERUSE (>=6L) — REVIEW";st.className="pill warn";}
+  else if(v<=-3){st.textContent="SAVING — VERIFIED";st.className="pill ok";}
+  else{st.textContent="NORMAL — OK";st.className="pill ok";}
+}
+["rate","shifts","hol","ot","ded"].forEach(i=>$(i).addEventListener("input",runPay));
+["terr","fuel","km","idle","act"].forEach(i=>{$(i).addEventListener("input",runFuel);$(i).addEventListener("change",runFuel);});
+runPay();runFuel();
+</script>
 </body>
 </html>
