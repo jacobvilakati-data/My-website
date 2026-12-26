@@ -80,7 +80,66 @@ footer{text-align:center;color:#94a3b8;font-size:.82rem;margin-top:2rem}
     <p class="desc">Built for strict segregation of duties, recurring balance tracking &amp; audit accountability.</p>
     <ul>
       <li>Write-once employee base rates &amp; automated E1,000 uniform loan / garnishee capital balance paydowns.</li>
-      <li>35-day record audit locks, 25th-day monthly cutoff &amp; timestamped <code>revision_count</c      <div class="row"><span>Fuel Deduction (LEAK/OVERUSE):</span><span id="oLoss">E0.00</span></div>
+      <li>35-day record audit locks, 25th-day monthly cutoff &amp; timestamped <code>revision_count</code> trails in MySQL.</li>
+      <li>Real-time Power BI dashboards for Operations, HR &amp; Finance.</li>
+    </ul>
+  </div>
+  <h2 id="calc">Interactive Live Demo Calculators (Guards V10.5 Engine)</h2>
+  <div class="card">
+    <h3>Eswatini Shift &amp; Net Pay Calculator</h3>
+    <p class="desc">Exact V10.5 logic: 12-hr shifts, ENPF (5% cap E4,600), ERS PAYE (5 brackets, E8,200 rebate) &amp; EMF (1%).</p>
+    <div class="grid">
+      <div><label>Hourly Base Rate (E22 Guard / E30 Sup)</label><input type="number" id="rate" value="22.00" step="0.5"></div>
+      <div><label>12-Hr Shifts Worked</label><input type="number" id="shifts" value="22"></div>
+      <div><label>Public Holiday Shifts (2.0x)</label><input type="number" id="hol" value="1"></div>
+      <div><label>Extra Overtime Hours (1.5x)</label><input type="number" id="ot" value="6" step="0.5"></div>
+      <div class="full"><label>Other Deductions (Uniform Loan E250 / Savings / Fuel Hold)</label><input type="number" id="ded" value="250"></div>
+    </div>
+    <div class="res">
+      <div class="row"><span>Gross Monthly Pay:</span><span id="oGross">E0.00</span></div>
+      <div class="row"><span>ENPF Employee (5% cap E4,600):</span><span id="oEnpf">E0.00</span></div>
+      <div class="row"><span>ERS PAYE Income Tax:</span><span id="oPaye">E0.00</span></div>
+      <div class="row"><span>EMF Statutory Deduction (1%):</span><span id="oEmf">E0.00</span></div>
+      <div class="row"><span>Other / Uniform Loan Deductions:</span><span id="oDed">E0.00</span></div>
+      <div class="row"><span>Estimated Net Take-Home:</span><span id="oNet">E0.00</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Supervisor Distance + Engine-Time Fuel Auditor</h3>
+    <p class="desc">Exact V10.5 fuel formulas: Diesel E30.78 (8.5 km/L) &bull; Petrol E26.70 (10.0 km/L).</p>
+    <div class="grid">
+      <div>
+        <label>Branch / Terrain Factor</label>
+        <select id="terr">
+          <option value="1.15" selected>Nhlangano (1.15x)</option>
+          <option value="1.10">Mbabane Head Office (1.10x)</option>
+          <option value="1.05">Manzini (1.05x)</option>
+          <option value="1.00">Matsapha (1.00x)</option>
+        </select>
+      </div>
+      <div>
+        <label>Fuel Type &amp; V10.5 Price</label>
+        <select id="fuel">
+          <option value="8.5,30.78" selected>Diesel (8.5 km/L @ E30.78)</option>
+          <option value="10.0,26.70">Petrol (10.0 km/L @ E26.70)</option>
+        </select>
+      </div>
+      <div>
+        <label>Shift Type (Idle Rate)</label>
+        <select id="shf">
+          <option value="0.50">DAY Shift (0.50 L/hr idle)</option>
+          <option value="0.80" selected>NIGHT Shift (0.80 L/hr idle)</option>
+        </select>
+      </div>
+      <div><label>Engine Idling Hours</label><input type="number" id="idle" value="3.0" step="0.5"></div>
+      <div><label>Distance Driven (km)</label><input type="number" id="km" value="340"></div>
+      <div><label>Actual Fuel Used (Liters)</label><input type="number" id="act" value="65"></div>
+    </div>
+    <div class="res">
+      <div class="row"><span>Expected Fuel Allowance (rounded):</span><span id="oExp">0 L</span></div>
+      <div class="row"><span>Fuel Variance (Used - Assigned):</span><span id="oVar">0 L</span></div>
+      <div class="row"><span>Fuel Deduction (LEAK/OVERUSE):</span><span id="oLoss">E0.00</span></div>
       <div class="row"><span>V10.5 Audit &amp; Payroll Status:</span><span id="oStat" class="pill ok">OK</span></div>
     </div>
   </div>
