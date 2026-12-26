@@ -47,7 +47,7 @@ footer{text-align:center;color:#94a3b8;font-size:.82rem;margin-top:2rem}
     <span class="tag">MySQL Auditing</span>
     <span class="tag">Power BI</span>
     <span class="tag">Advanced Excel</span>
-    <span class="tag">ERS PAYE &amp; ENPF</span>
+    <span class="tag">ERS PAYE, ENPF &amp; EMF</span>
   </div>
   <div class="btns">
     <a href="#calc" class="btn btn-p">Try Live Payroll &amp; Fuel Calculators</a>
@@ -56,84 +56,92 @@ footer{text-align:center;color:#94a3b8;font-size:.82rem;margin-top:2rem}
   </div>
 </header>
 <main>
-  <h2>Featured System: Multi-Branch Operations, Payroll &amp; Fleet Audit (V10.5)</h2>
+  <h2>Featured System: Guards V10.5 Operations, Payroll &amp; Fleet Audit Pipeline</h2>
   <div class="card">
-    <h3>1. Automated Shift &amp; Statutory Payroll</h3>
-    <p class="desc">Eliminates manual spreadsheet errors across Mbabane, Matsapha, Manzini &amp; Nhlangano.</p>
+    <h3>1. Automated 12-Hr Shift &amp; Statutory Payroll</h3>
+    <p class="desc">Eliminates manual spreadsheet errors across Mbabane Head Office, Matsapha, Manzini &amp; Nhlangano.</p>
     <ul>
-      <li>Auto-calculates 12-hr shifts, 1.5x overtime &amp; 2.0x Eswatini public holidays.</li>
-      <li>ERS PAYE &amp; ENPF (5% capped at E4,600 ceiling) statutory compliance.</li>
-      <li>Generates clean Bank EFT CSV batches with SHA-256 tamper checks.</li>
+      <li>Auto-calculates 12-hr shifts (E22/hr Guard, E30/hr Supervisor), 1.5x overtime, 75% sick leave &amp; 2.0x Eswatini public holidays (including Easter offsets).</li>
+      <li>ERS PAYE (20%–36% brackets, E8,200 rebate), ENPF (5% capped at E4,600) &amp; EMF (1%) statutory deductions.</li>
+      <li>Generates once-monthly Bank EFT CSV batches with SHA-256 tamper signatures &amp; automated email delivery.</li>
     </ul>
   </div>
   <div class="card">
-    <h3>2. Distance + Engine-Time Fuel Audit</h3>
-    <p class="desc">Catches fuel theft and odometer tampering while protecting honest drivers.</p>
+    <h3>2. Distance + Shift Engine-Time Fuel Audit</h3>
+    <p class="desc">Catches fuel theft and odometer tampering while protecting honest supervisors on hilly routes.</p>
     <ul>
-      <li>Calculates expected fuel from Odometer km, terrain factor &amp; engine idling hours.</li>
-      <li>Flags <strong>LEAK (&ge;15L)</strong>, <strong>OVERUSE (&ge;6L)</strong> &amp; impossible speeds.</li>
-      <li>Places disputed records on automatic <strong>HOLD</strong> + sends WhatsApp alerts.</li>
+      <li>Computes expected fuel from Odometer km, branch terrain factor &amp; DAY (0.50 L/hr) / NIGHT (0.80 L/hr) idling.</li>
+      <li>Flags <strong>LEAK (&ge;15L)</strong>, <strong>OVERUSE (&ge;6L)</strong>, <strong>SAVING (&le;-10L)</strong> &amp; impossible speeds (&gt;95 km/h).</li>
+      <li>Places disputed records on automatic <strong>HOLD</strong> (or deductions &ge;E500) + sends CallMeBot WhatsApp alerts.</li>
     </ul>
   </div>
   <div class="card">
-    <h3>3. Governance &amp; Live Power BI</h3>
-    <p class="desc">Built for strict segregation of duties and audit accountability.</p>
+    <h3>3. Governance, Loans &amp; Live Power BI</h3>
+    <p class="desc">Built for strict segregation of duties, recurring balance tracking &amp; audit accountability.</p>
     <ul>
-      <li>Write-once employee hourly rates &amp; recurring loan/garnishee balances.</li>
-      <li>35-day record audit locks &amp; timestamped <code>revision_count</code> trails.</li>
+      <li>Write-once employee base rates &amp; automated E1,000 uniform loan / garnishee capital balance paydowns.</li>
+      <li>35-day record audit locks, 25th-day monthly cutoff &amp; timestamped <code>revision_count</code> trails in MySQL.</li>
       <li>Real-time Power BI dashboards for Operations, HR &amp; Finance.</li>
     </ul>
   </div>
 
-  <h2 id="calc">Interactive Live Demo Calculators (Eswatini Rules)</h2>
+  <h2 id="calc">Interactive Live Demo Calculators (Guards V10.5 Engine)</h2>
   <div class="card">
     <h3>Eswatini Shift &amp; Net Pay Calculator</h3>
-    <p class="desc">Test 12-hour shifts, overtime, ENPF (5% capped @ E4,600), and ERS PAYE.</p>
+    <p class="desc">Exact V10.5 logic: 12-hr shifts, ENPF (5% cap E4,600), ERS PAYE (5 brackets, E8,200 rebate) &amp; EMF (1%).</p>
     <div class="grid">
-      <div><label>Hourly Base Rate (SZL)</label><input type="number" id="rate" value="25.00" step="0.5"></div>
+      <div><label>Hourly Base Rate (E22 Guard / E30 Sup)</label><input type="number" id="rate" value="22.00" step="0.5"></div>
       <div><label>12-Hr Shifts Worked</label><input type="number" id="shifts" value="22"></div>
       <div><label>Public Holiday Shifts (2.0x)</label><input type="number" id="hol" value="1"></div>
       <div><label>Extra Overtime Hours (1.5x)</label><input type="number" id="ot" value="6" step="0.5"></div>
-      <div class="full"><label>Other Deductions (Uniform Loan / Fuel Hold in SZL)</label><input type="number" id="ded" value="250"></div>
+      <div class="full"><label>Other Deductions (Uniform Loan E250 / Savings / Fuel Hold)</label><input type="number" id="ded" value="250"></div>
     </div>
     <div class="res">
       <div class="row"><span>Gross Monthly Pay:</span><span id="oGross">E0.00</span></div>
       <div class="row"><span>ENPF Employee (5% cap E4,600):</span><span id="oEnpf">E0.00</span></div>
       <div class="row"><span>ERS PAYE Income Tax:</span><span id="oPaye">E0.00</span></div>
-      <div class="row"><span>Other / Loan Deductions:</span><span id="oDed">E0.00</span></div>
+      <div class="row"><span>EMF Statutory Deduction (1%):</span><span id="oEmf">E0.00</span></div>
+      <div class="row"><span>Other / Uniform Loan Deductions:</span><span id="oDed">E0.00</span></div>
       <div class="row"><span>Estimated Net Take-Home:</span><span id="oNet">E0.00</span></div>
     </div>
   </div>
 
   <div class="card">
-    <h3>Distance + Engine-Time Fuel Leak Auditor</h3>
-    <p class="desc">Test how V10.5 evaluates vehicle fuel consumption across Eswatini routes.</p>
+    <h3>Supervisor Distance + Engine-Time Fuel Auditor</h3>
+    <p class="desc">Exact V10.5 fuel formulas: Diesel E30.78 (8.5 km/L) &bull; Petrol E26.70 (10.0 km/L).</p>
     <div class="grid">
       <div>
-        <label>Branch / Route Terrain</label>
+        <label>Branch / Terrain Factor</label>
         <select id="terr">
-          <option value="1.15">Mbabane (Steep Hills - 1.15x)</option>
-          <option value="1.00">Matsapha (Flat - 1.00x)</option>
-          <option value="1.05">Manzini (Urban - 1.05x)</option>
-          <option value="1.10" selected>Nhlangano (Long Haul - 1.10x)</option>
+          <option value="1.15" selected>Nhlangano (1.15x)</option>
+          <option value="1.10">Mbabane Head Office (1.10x)</option>
+          <option value="1.05">Manzini (1.05x)</option>
+          <option value="1.00">Matsapha (1.00x)</option>
         </select>
       </div>
       <div>
-        <label>Fuel Type &amp; Baseline</label>
+        <label>Fuel Type &amp; V10.5 Price</label>
         <select id="fuel">
-          <option value="8.5,21.80">Diesel (8.5 km/L @ E21.80)</option>
-          <option value="11.0,21.40">Petrol 95 (11.0 km/L @ E21.40)</option>
+          <option value="8.5,30.78" selected>Diesel (8.5 km/L @ E30.78)</option>
+          <option value="10.0,26.70">Petrol (10.0 km/L @ E26.70)</option>
         </select>
       </div>
-      <div><label>Distance Driven (km)</label><input type="number" id="km" value="420"></div>
-      <div><label>Engine Idling Hours (1.8 L/hr)</label><input type="number" id="idle" value="2.5" step="0.5"></div>
-      <div class="full"><label>Actual Fuel Drawn (Liters)</label><input type="number" id="act" value="76"></div>
+      <div>
+        <label>Shift Type (Idle Rate)</label>
+        <select id="shf">
+          <option value="0.50">DAY Shift (0.50 L/hr idle)</option>
+          <option value="0.80" selected>NIGHT Shift (0.80 L/hr idle)</option>
+        </select>
+      </div>
+      <div><label>Engine Idling Hours</label><input type="number" id="idle" value="3.0" step="0.5"></div>
+      <div><label>Distance Driven (km)</label><input type="number" id="km" value="340"></div>
+      <div><label>Actual Fuel Used (Liters)</label><input type="number" id="act" value="65"></div>
     </div>
     <div class="res">
-      <div class="row"><span>Expected Fuel (Dist + Idle):</span><span id="oExp">0.0 L</span></div>
-      <div class="row"><span>Variance (Actual - Expected):</span><span id="oVar">0.0 L</span></div>
-      <div class="row"><span>Estimated Loss (SZL):</span><span id="oLoss">E0.00</span></div>
-      <div class="row"><span>Audit Flag &amp; Hold Status:</span><span id="oStat" class="pill ok">NORMAL</span></div>
+      <div class="row"><span>Expected Fuel Allowance (rounded):</span><span id="oExp">0 L</span></div>
+      <div class="row"><span>Fuel Variance (Used - Assigned):</span><span id="oVar">0 L</span></div>
+      <div class="row"><span>Fuel Deduction (LEAK/OVERUSE):</span><span id="oLoss">E0.00</span></div>
+      <div class="row"><span>V10.5 Audit &amp; Payroll Status:</span><span id="oStat" class="pill ok">OK</span></div>
     </div>
   </div>
   <footer>&copy; 2026 Jacob Vilakati &bull; Mbabane, Eswatini</footer>
@@ -144,32 +152,22 @@ const fmt=n=>"E"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFracti
 function runPay(){
   const r=+$("rate").value||0,s=+$("shifts").value||0,h=+$("hol").value||0,o=+$("ot").value||0,d=+$("ded").value||0;
   const g=(s*12*r)+(h*12*r*2)+(o*r*1.5);
-  const enpf=Math.min(g,4600)*0.05;
-  const ann=Math.max(0,(g-enpf)*12);
-  let tax=ann<=100000?ann*0.20:ann<=150000?20000+(ann-100000)*0.25:ann<=200000?32500+(ann-150000)*0.30:47500+(ann-200000)*0.33;
-  const paye=Math.max(0,tax-8200)/12;
+  const enpf=g>0?Math.round(Math.min(g,4600)*0.05*100)/100:0;
+  const emf=g>0?Math.round(g*0.01*100)/100:0;
+  const t=Math.max(0,g-enpf);
+  let paye=0;
+  if(t>0){
+    const a=t*12;
+    const tax=a<=100000?a*0.20:a<=150000?20000+(a-100000)*0.25:a<=200000?32500+(a-150000)*0.30:a<=250000?47500+(a-200000)*0.33:64000+(a-250000)*0.36;
+    paye=Math.round(Math.max(0,tax-8200)/12*100)/100;
+  }
+  const net=g-paye-enpf-emf-d;
   $("oGross").textContent=fmt(g);
   $("oEnpf").textContent=fmt(enpf);
   $("oPaye").textContent=fmt(paye);
+  $("oEmf").textContent=fmt(emf);
   $("oDed").textContent=fmt(d);
-  $("oNet").textContent=fmt(Math.max(0,g-enpf-paye-d));
+  $("oNet").textContent=fmt(net);
 }
 function runFuel(){
   const t=+$("terr").value||1,[kpl,pr]=$("fuel").value.split(",").map(Number);
-  const km=+$("km").value||0,id=+$("idle").value||0,ac=+$("act").value||0;
-  const exp=((km/kpl)*t)+(id*1.8),v=ac-exp,loss=Math.max(0,v)*pr;
-  $("oExp").textContent=exp.toFixed(1)+" L";
-  $("oVar").textContent=(v>=0?"+":"")+v.toFixed(1)+" L";
-  $("oLoss").textContent=fmt(loss);
-  const st=$("oStat");
-  if(v>=15){st.textContent=loss>500?"LEAK (>=15L) — ON HOLD":"LEAK (>=15L) — ALERT";st.className="pill leak";}
-  else if(v>=6){st.textContent="OVERUSE (>=6L) — REVIEW";st.className="pill warn";}
-  else if(v<=-3){st.textContent="SAVING — VERIFIED";st.className="pill ok";}
-  else{st.textContent="NORMAL — OK";st.className="pill ok";}
-}
-["rate","shifts","hol","ot","ded"].forEach(i=>{$(i).addEventListener("input",runPay);$(i).addEventListener("change",runPay);});
-["terr","fuel","km","idle","act"].forEach(i=>{$(i).addEventListener("input",runFuel);$(i).addEventListener("change",runFuel);});
-runPay();runFuel();
-</script>
-</body>
-</html>
