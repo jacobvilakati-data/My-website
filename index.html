@@ -62,7 +62,7 @@ footer{text-align:center;color:#94a3b8;font-size:.82rem;margin-top:2rem}
     <p class="desc">Eliminates manual spreadsheet errors across Mbabane Head Office, Matsapha, Manzini &amp; Nhlangano.</p>
     <ul>
       <li>Auto-calculates 12-hr shifts (E22/hr Guard, E30/hr Supervisor), 1.5x overtime, 75% sick leave &amp; 2.0x Eswatini public holidays (including Easter offsets).</li>
-      <li>ERS PAYE (20%–36% brackets, E8,200 rebate), ENPF (5% capped at E4,600) &amp; EMF (1%) statutory deductions.</li>
+      <li>ERS PAYE (20%&ndash;36% brackets, E8,200 rebate), ENPF (5% capped at E4,600) &amp; EMF (1%) statutory deductions.</li>
       <li>Generates once-monthly Bank EFT CSV batches with SHA-256 tamper signatures &amp; automated email delivery.</li>
     </ul>
   </div>
@@ -171,3 +171,4 @@ function runPay(){
 }
 function runFuel(){
   const t=+$("terr").value||1,[kpl,pr]=$("fuel").value.split(",").map(Number);
+  const idRate=+$("shf").value||0.5,idHrs=+$("idle").value||0,km=+$("km").value||0,ac=Math.round(+$("act").value||0);
